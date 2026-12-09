@@ -6,9 +6,12 @@ jobs:
   manual-dispatch:
     runs-on: ubuntu-latest
     steps:
+      - name: checkout code
+        uses: actions/checkout@v6
+
       - name: Test npm project
         run: test -f package.json
-        
+
       - name: Test vite config
         run: test -f vite.config.json 
 
