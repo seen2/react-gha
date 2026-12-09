@@ -13,6 +13,6 @@ jobs:
         run: test -f package.json
 
       - name: Test vite config
-        run: test -f vite.config.json 
+        run: test -f vite.config.ts 
 
   
