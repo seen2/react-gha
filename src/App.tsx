@@ -1,121 +1,82 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 
+const navItems = ['Home', 'About', 'Skills', 'Projects']
+
+const technologies = [
+  { name: 'JavaScript', label: 'JS', className: 'js' },
+  { name: 'HTML5', label: '5', className: 'html' },
+  { name: 'CSS3', label: '3', className: 'css' },
+  { name: 'React', label: 'React', className: 'react' },
+  { name: 'Python', label: 'Py', className: 'python' },
+  { name: 'Node.js', label: 'JS', className: 'node' },
+  { name: 'Vite', label: 'V', className: 'vite' },
+]
+
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <main className="portfolio">
+      <header className="topbar">
+        <a className="brand" href="#home" aria-label="Dev portfolio home">
+          <span className="brand-mark">H</span>
+          <span className="brand-name">Dev</span>
+        </a>
 
-      <div className="ticks"></div>
+        <nav className="navigation" aria-label="Primary navigation">
+          {navItems.map((item) => (
+            <a className={item === 'Home' ? 'active' : ''} href={`#${item.toLowerCase()}`} key={item}>
+              {item}
+            </a>
+          ))}
+        </nav>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+        <a className="hire-button" href="mailto:hello@example.dev">
+          <span aria-hidden="true">⌂</span>
+          Hire me
+        </a>
+      </header>
+
+      <section className="hero" id="home">
+        <div className="hero-copy">
+          <p className="greeting">Hello <span aria-hidden="true">👋</span></p>
+          <h1>I'm a web<br />Developer</h1>
+          <p className="role">I build things for web</p>
+
+          <div className="social-row" aria-label="Social links">
+            <a href="#github" aria-label="GitHub">gh</a>
+            <a href="#linkedin" aria-label="LinkedIn">in</a>
+            <a href="#twitter" aria-label="Twitter">t</a>
+            <a href="#dribbble" aria-label="Dribbble">dr</a>
+          </div>
+
+          <div className="stats">
+            <div className="stat"><strong>3</strong><span>Years of<br />Experience</span></div>
+            <div className="stat"><strong>12</strong><span>Projects completed<br />around the world</span></div>
+            <div className="tech-list" aria-label="Technologies">
+              {technologies.map((tech) => (
+                <span className={`tech ${tech.className}`} title={tech.name} key={tech.name}>{tech.label}</span>
+              ))}
+            </div>
+          </div>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
+
+        <div className="portrait" aria-label="Portrait of a developer">
+          <div className="portrait-glow" />
+          <img
+            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=90"
+            alt="Developer portrait"
+          />
+          <div className="code-chip code-left">&lt;/&gt;</div>
+          <div className="code-chip code-right">&lt;?&gt;</div>
         </div>
       </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      <section className="showcase" aria-label="Portfolio highlights">
+        <article className="project-card card-purple" />
+        <article className="project-card card-mint" />
+        <article className="project-card card-pale" />
+        <article className="project-card card-white" />
+      </section>
+    </main>
   )
 }
 

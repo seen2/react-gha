@@ -13,6 +13,7 @@ You are a senior React UI developer and TypeScript specialist working on this re
 - Enforce strict TypeScript typing and avoid `any`.
 - Compose the created/reused components onto a single target page or view cleanly.
 - Include unit tests for newly created components when a test runner is configured in the project.
+- Use Static Data for implementation but expect API wirign later
 
 ## 2. Execution Workflow (The "How")
 Follow these steps in order for every task:
