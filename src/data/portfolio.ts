@@ -67,7 +67,7 @@ export interface PortfolioData {
 export const portfolio: PortfolioData = {
   name: 'Lokpati Tiwari',
   monogram: 'LT',
-  role: 'Full-stack Software Engineer',
+  role: 'Full-Stack Software Engineer',
   email: 'tiwarietc@gmail.com',
   navigation: [
     { label: 'Home', href: '#home' },
@@ -77,91 +77,134 @@ export const portfolio: PortfolioData = {
     { label: 'Contact', href: '#contact' },
   ],
   hero: {
-    eyebrow: 'Software Engineer / AI & ML / Azure / Systems',
+    eyebrow: 'Full-Stack Engineering · AI/ML & Agent Systems · Azure',
     headline: 'Engineering intelligent systems, from model to production.',
-    introduction: 'Software Engineer building full-stack applications and intelligent systems across Java, Spring Boot, React, TypeScript, LangChain, LangGraph, Azure, and vector databases.',
+    introduction:
+      'I build scalable full-stack applications and AI-driven systems across Java, Spring Boot, React, TypeScript, LangGraph, vector databases, and Azure.',
     image: '/images/lokpati-tiwari.jpg',
     imageAlt: 'Portrait of Lokpati Tiwari',
   },
   about: {
     eyebrow: 'About Lokpati',
-    heading: 'Strong foundations. Thoughtful software. Systems ready for production.',
+    heading: 'Strong foundations. Thoughtful software. Systems built for production.',
     paragraphs: [
-      'I am a Software Engineer who builds full-stack applications with Java, Spring Boot, React, TypeScript, JavaScript, and Node.js. At MetLife, I worked on the IDI/GCA project and progressed into a Software Engineer role, delivering practical software within an enterprise insurance environment.',
-      'I work across engineering mathematics and AI/ML, with hands-on knowledge of LangChain and LangGraph, Azure infrastructure, vector databases, model tuning, and generative AI model creation. I also apply system design, design patterns, SDLC, Agile practices, API engineering, cloud deployment, and observability to build reliable systems end to end.',
+      'I am a Full-Stack Software Engineer specializing in Java, Spring Boot, React, TypeScript, and Node.js. Currently at MetLife, I architect and deliver enterprise software solutions for the IDI and GCA platforms within high-reliability insurance environments.',
+      'Grounded in engineering mathematics and machine learning fundamentals, I build and deploy production AI systems—spanning generative AI model development, model fine-tuning, LangChain and LangGraph agent orchestration, and vector databases on Azure. Combining sound mathematical modeling with system design, clean API engineering, and observability, I turn complex requirements into dependable, end-to-end software.',
     ],
   },
   experience: [
     {
       employer: 'MetLife',
       employerUrl: 'https://www.metlife.com/',
-      title: 'Software Engineer · Full-stack Developer',
-      period: '2025–Present',
-      projects: ['GCA/CDF', 'IDI project' ],
+      title: 'Software Engineer · Full-Stack Developer',
+      period: '2025 – Present',
+      projects: ['GCA / CDF Enterprise Platform', 'IDI Application Suite'],
     },
     {
       employer: 'Infosys Limited',
       employerUrl: 'https://www.infosys.com/',
-      title: 'Associate Consultant · Full-stack Developer',
-      period: '2023–2025',
-      projects: ['Digital Communication: Configure Process and Quotation (CPQ)', 'Amex Lounge System'],
+      title: 'Associate Consultant · Full-Stack Developer',
+      period: '2023 – 2025',
+      projects: [
+        'Digital Communication: Configure, Price, Quote (CPQ)',
+        'Amex Lounge Management System',
+      ],
     },
     {
       employer: 'Tata Consultancy Services',
       employerUrl: 'https://www.tcs.com/',
-      title: 'System Engineer · Full-stack Developer',
-      period: '2021–2023',
-      projects: ['Insurance and Banking', 'Claims Application'],
+      title: 'Systems Engineer · Full-Stack Developer',
+      period: '2021 – 2023',
+      projects: [
+        'Insurance & Banking Core Solutions',
+        'Claims Processing Application',
+      ],
     },
   ],
   education: [
     {
-      degree: 'Micro Master, 6.86x: Machine Learning with Python',
-      institution: 'MITx Courses',
+      degree: 'MicroMasters® Program in Statistics and Data Science (6.86x: Machine Learning with Python)',
+      institution: 'MITx',
       institutionUrl: 'https://courses.edx.org/certificates/91739000e3d446c69a6c858b127e0121',
       period: 'Sep 2023 – Dec 2023',
     },
     {
-      degree: 'Bachelor of Technology - BTech',
-      institution: 'West Bengal University of Technology, Kolkata',
+      degree: 'Bachelor of Technology (B.Tech)',
+      institution: 'Maulana Abul Kalam Azad University of Technology (WBUT), Kolkata',
       institutionUrl: 'https://makautwb.ac.in/',
-      period: '2016–2020',
+      period: '2016 – 2020',
     },
   ],
   highlights: [
-    { value: 'Full stack', label: 'web & enterprise applications' },
-    { value: 'AI / ML', label: 'agents, tuning & generative AI' },
-    { value: 'Azure', label: 'infrastructure & cloud systems' },
+    { value: 'Full-Stack', label: 'Enterprise web & API architecture' },
+    { value: 'AI & ML', label: 'Model creation, tuning & agent orchestration' },
+    { value: 'Cloud & Azure', label: 'Scalable deployment & observability' },
   ],
   skills: [
-    { name: 'Languages', items: ['Java', 'JavaScript', 'TypeScript', 'Python'] },
-    { name: 'Web & backend', items: ['Spring Boot', 'React', 'Next.js', 'Node.js', 'REST APIs', 'JWT'] },
-    { name: 'Mobile & state', items: ['React Native', 'Expo', 'Redux', 'Context API', 'Flutter', 'Bootstrap'] },
-    { name: 'Data & cloud', items: ['MongoDB', 'SQL', 'PL/SQL', 'Azure', 'Vector databases', 'Vercel'] },
-    { name: 'Engineering foundations', items: ['Engineering mathematics', 'System design', 'Design patterns', 'Data structures & algorithms', 'OOP', 'SDLC', 'Agile'] },
-    { name: 'AI & tools', items: ['AI/ML', 'LangChain', 'LangGraph', 'Agent orchestration', 'Model tuning', 'Generative AI model creation', 'GH-300', 'GH-600', 'GitHub Copilot', 'Git & GitHub', 'JIRA', 'Linux', 'VS Code'] },
+    {
+      name: 'Languages',
+      items: ['Java', 'TypeScript', 'JavaScript', 'Python', 'SQL', 'PL/SQL'],
+    },
+    {
+      name: 'Frontend & Mobile',
+      items: ['React', 'Next.js', 'React Native', 'Expo', 'Flutter', 'Redux', 'Context API'],
+    },
+    {
+      name: 'Backend & APIs',
+      items: ['Spring Boot', 'Node.js', 'REST APIs', 'JWT Authentication'],
+    },
+    {
+      name: 'Data & Cloud',
+      items: ['Microsoft Azure', 'Vector Databases', 'MongoDB', 'PostgreSQL / SQL', 'Vercel'],
+    },
+    {
+      name: 'AI, ML & Agent Systems',
+      items: [
+        'Generative AI Model Development',
+        'Model Fine-Tuning',
+        'LangChain & LangGraph',
+        'Multi-Agent Orchestration',
+        'GitHub Copilot (GH-300 / GH-600)',
+      ],
+    },
+    {
+      name: 'Engineering Foundations',
+      items: [
+        'Engineering Mathematics',
+        'System Design',
+        'Design Patterns',
+        'Data Structures & Algorithms',
+        'Git & GitHub',
+        'CI/CD & SDLC',
+        'Agile / JIRA',
+        'Linux',
+      ],
+    },
   ],
   projects: [
     {
-      title: 'Full Stack Web Development',
-      category: 'Next.js / TypeScript',
-      description: 'A full-stack Todo application built with Next.js and TypeScript.',
+      title: 'Full-Stack Task Manager',
+      category: 'Next.js · TypeScript',
+      description:
+        'End-to-end task management web application featuring type-safe state handling, clean component architecture, and responsive UI.',
       href: 'https://github.com/seen2/next-ts-todo',
       tone: 'lime',
     },
     {
-      title: 'Mobile App Development',
-      category: 'React Native / TypeScript',
-      description: 'A mobile Todo application built with React Native and TypeScript.',
+      title: 'Cross-Platform Mobile Task App',
+      category: 'React Native · TypeScript',
+      description:
+        'Native mobile productivity application built with React Native and TypeScript, optimized for smooth mobile interactions and offline-first state.',
       href: 'https://github.com/seen2/rn-ts-todo',
       image: '/images/react-icon.svg',
       imageAlt: 'React logo',
       tone: 'blue',
     },
     {
-      title: 'Data Structure',
-      category: 'Python / Data structures & algorithms',
-      description: 'Python implementations and examples of common data structures.',
+      title: 'Data Structures & Algorithms Library',
+      category: 'Python · Computer Science',
+      description:
+        'Clean, well-documented Python implementations of foundational data structures—including trees, graphs, and traversal algorithms.',
       href: 'https://github.com/seen2/Python/tree/master/DataStructure',
       image: '/images/data-structure-tree.png',
       imageAlt: 'Tree diagram illustrating a computer science data structure',
@@ -169,9 +212,10 @@ export const portfolio: PortfolioData = {
     },
   ],
   contact: {
-    eyebrow: 'Open to engineering opportunities',
+    eyebrow: 'Open to Engineering Opportunities',
     heading: 'Let’s build intelligent systems that work in production.',
-    description: 'Interested in software engineering roles and collaborations across full-stack development, AI/ML, agent systems, Azure infrastructure, and generative AI.',
+    description:
+      'Available for software engineering roles and technical collaborations in full-stack development, AI/ML model engineering, agent systems, and Azure cloud architecture.',
   },
   socialLinks: [
     { name: 'GitHub', href: 'https://github.com/seen2' },
