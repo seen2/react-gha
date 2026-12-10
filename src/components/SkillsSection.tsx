@@ -11,7 +11,7 @@ function SkillsSection({ groups }: SkillsSectionProps) {
           <p className="eyebrow">What goes in the toolkit</p>
           <h2 id="skills-heading">A broad toolkit,<br />used with intention.</h2>
         </div>
-        <p className="section-aside">Good projects need more than a stack. Here’s a sample mix of thinking, design, and hands-on craft.</p>
+        <p className="section-aside">A practical mix of languages, frameworks, cloud platforms, and engineering fundamentals.</p>
       </div>
       <div className="skill-groups">
         {groups.map((group, index) => (

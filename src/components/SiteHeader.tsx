@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { NavigationItem } from '../data/portfolio'
+import type { ThemePreference } from '../hooks/useThemePreference'
 
 interface SiteHeaderProps {
   name: string
@@ -7,9 +8,17 @@ interface SiteHeaderProps {
   monogram: string
   navigation: NavigationItem[]
   email: string
+  theme: ThemePreference
+  onThemeChange: (theme: ThemePreference) => void
 }
 
-function SiteHeader({ name, role, monogram, navigation, email }: SiteHeaderProps) {
+const themeOptions: { value: ThemePreference; label: string }[] = [
+  { value: 'system', label: 'System' },
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
+]
+
+function SiteHeader({ name, role, monogram, navigation, email, theme, onThemeChange }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
@@ -41,6 +50,21 @@ function SiteHeader({ name, role, monogram, navigation, email }: SiteHeaderProps
             {item.label}
           </a>
         ))}
+        <fieldset className="theme-control">
+          <legend className="visually-hidden">Color theme</legend>
+          {themeOptions.map((option) => (
+            <label className="theme-option" key={option.value}>
+              <input
+                type="radio"
+                name="theme"
+                value={option.value}
+                checked={theme === option.value}
+                onChange={() => onThemeChange(option.value)}
+              />
+              <span>{option.label}</span>
+            </label>
+          ))}
+        </fieldset>
       </nav>
 
       <a className="header-cta" href={`mailto:${email}`}>

@@ -1,10 +1,12 @@
-# Creative Developer Portfolio
+# Lokpati Tiwari | Portfolio
 
-A responsive, one-page portfolio built with React, TypeScript, and Vite. It currently uses fictional sample content; replace it with your own details before publishing.
+A responsive, one-page portfolio for Lokpati Tiwari, built with React, TypeScript, and Vite. It features full-stack development, mobile projects, cloud experience, and technical skills.
 
-## Customize
+## Content and Theme
 
-Follow the [Portfolio Customization Guide](PORTFOLIO_CUSTOMIZATION.md) to update the profile, projects, imagery, contact links, and page metadata.
+Portfolio content, experience, skills, projects, links, and image paths are maintained in `src/data/portfolio.ts`. The theme selector offers System, Light, and Dark; System follows the operating-system preference by default.
+
+See the [Portfolio Customization Guide](PORTFOLIO_CUSTOMIZATION.md) for image, theme, and content details.
 
 ## Commands
 

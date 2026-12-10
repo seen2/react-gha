@@ -12,9 +12,25 @@ export interface Project {
   title: string
   category: string
   description: string
-  image: string
-  imageAlt: string
+  href: string
+  image?: string
+  imageAlt?: string
   tone: 'lime' | 'blue' | 'coral'
+}
+
+export interface ExperienceEntry {
+  employer: string
+  employerUrl: string
+  title: string
+  period: string
+  projects: string[]
+}
+
+export interface EducationEntry {
+  degree: string
+  institution: string
+  institutionUrl: string
+  period: string
 }
 
 export interface PortfolioData {
@@ -35,6 +51,8 @@ export interface PortfolioData {
     heading: string
     paragraphs: string[]
   }
+  experience: ExperienceEntry[]
+  education: EducationEntry[]
   highlights: { value: string; label: string }[]
   skills: { name: string; items: string[] }[]
   projects: Project[]
@@ -47,10 +65,10 @@ export interface PortfolioData {
 }
 
 export const portfolio: PortfolioData = {
-  name: 'Sintu Tiwari',
-  monogram: 'ST',
-  role: 'Software Engineer',
-  email: 'imailtiwari@gmail.com',
+  name: 'Lokpati Tiwari',
+  monogram: 'LT',
+  role: 'Full-stack Software Engineer',
+  email: 'tiwarietc@gmail.com',
   navigation: [
     { label: 'Home', href: '#home' },
     { label: 'About', href: '#about' },
@@ -59,65 +77,104 @@ export const portfolio: PortfolioData = {
     { label: 'Contact', href: '#contact' },
   ],
   hero: {
-    eyebrow: 'AI/ML / Full stack / Azure',
-    headline: 'Engineering intelligent systems, end to end.',
-    introduction: 'I connect engineering mathematics and machine learning with backend services, frontend products, agent orchestration, and production-ready Azure infrastructure.',
-    image: '/images/demo-portrait.jpg',
-    imageAlt: 'Portrait of Sintu Tiwari',
+    eyebrow: 'Software Engineer / AI & ML / Azure / Systems',
+    headline: 'Engineering intelligent systems, from model to production.',
+    introduction: 'Software Engineer building full-stack applications and intelligent systems across Java, Spring Boot, React, TypeScript, LangChain, LangGraph, Azure, and vector databases.',
+    image: '/images/lokpati-tiwari.jpg',
+    imageAlt: 'Portrait of Lokpati Tiwari',
   },
   about: {
-    eyebrow: 'Engineering across the stack',
+    eyebrow: 'About Lokpati',
     heading: 'Strong foundations. Thoughtful software. Systems ready for production.',
     paragraphs: [
-      'I work across software engineering, applied AI/ML, and the mathematics behind reliable systems. Foundations in linear algebra, probability, optimization, and numerical methods help me reason about models, algorithms, and engineering trade-offs.',
-      'I build backend services and frontend applications, orchestrate AI agents and tools, and deploy cloud workloads on Azure. The project cards below are representative concepts; replace them with verified case studies from your own work.',
+      'I am a Software Engineer who builds full-stack applications with Java, Spring Boot, React, TypeScript, JavaScript, and Node.js. At MetLife, I worked on the IDI/GCA project and progressed into a Software Engineer role, delivering practical software within an enterprise insurance environment.',
+      'I work across engineering mathematics and AI/ML, with hands-on knowledge of LangChain and LangGraph, Azure infrastructure, vector databases, model tuning, and generative AI model creation. I also apply system design, design patterns, SDLC, Agile practices, API engineering, cloud deployment, and observability to build reliable systems end to end.',
     ],
   },
+  experience: [
+    {
+      employer: 'MetLife',
+      employerUrl: 'https://www.metlife.com/',
+      title: 'Software Engineer · Full-stack Developer',
+      period: '2025–Present',
+      projects: ['GCA/CDF', 'IDI project' ],
+    },
+    {
+      employer: 'Infosys Limited',
+      employerUrl: 'https://www.infosys.com/',
+      title: 'Associate Consultant · Full-stack Developer',
+      period: '2023–2025',
+      projects: ['Digital Communication: Configure Process and Quotation (CPQ)', 'Amex Lounge System'],
+    },
+    {
+      employer: 'Tata Consultancy Services',
+      employerUrl: 'https://www.tcs.com/',
+      title: 'System Engineer · Full-stack Developer',
+      period: '2021–2023',
+      projects: ['Insurance and Banking', 'Claims Application'],
+    },
+  ],
+  education: [
+    {
+      degree: 'Micro Master, 6.86x: Machine Learning with Python',
+      institution: 'MITx Courses',
+      institutionUrl: 'https://courses.edx.org/certificates/91739000e3d446c69a6c858b127e0121',
+      period: 'Sep 2023 – Dec 2023',
+    },
+    {
+      degree: 'Bachelor of Technology - BTech',
+      institution: 'West Bengal University of Technology, Kolkata',
+      institutionUrl: 'https://makautwb.ac.in/',
+      period: '2016–2020',
+    },
+  ],
   highlights: [
-    { value: 'AI/ML', label: 'applied intelligence' },
-    { value: 'E2E', label: 'full-stack engineering' },
-    { value: 'Azure', label: 'cloud infrastructure' },
+    { value: 'Full stack', label: 'web & enterprise applications' },
+    { value: 'AI / ML', label: 'agents, tuning & generative AI' },
+    { value: 'Azure', label: 'infrastructure & cloud systems' },
   ],
   skills: [
-    { name: 'Engineering mathematics', items: ['Linear algebra', 'Probability & statistics', 'Optimization & numerical methods'] },
-    { name: 'AI / ML', items: ['Machine learning', 'Model evaluation', 'LLM applications'] },
-    { name: 'Full stack engineering', items: ['Backend services & APIs', 'Frontend applications', 'System integration'] },
-    { name: 'Agents & Azure', items: ['AI agent orchestration', 'Azure cloud infrastructure', 'Deployment & observability'] },
+    { name: 'Languages', items: ['Java', 'JavaScript', 'TypeScript', 'Python'] },
+    { name: 'Web & backend', items: ['Spring Boot', 'React', 'Next.js', 'Node.js', 'REST APIs', 'JWT'] },
+    { name: 'Mobile & state', items: ['React Native', 'Expo', 'Redux', 'Context API', 'Flutter', 'Bootstrap'] },
+    { name: 'Data & cloud', items: ['MongoDB', 'SQL', 'PL/SQL', 'Azure', 'Vector databases', 'Vercel'] },
+    { name: 'Engineering foundations', items: ['Engineering mathematics', 'System design', 'Design patterns', 'Data structures & algorithms', 'OOP', 'SDLC', 'Agile'] },
+    { name: 'AI & tools', items: ['AI/ML', 'LangChain', 'LangGraph', 'Agent orchestration', 'Model tuning', 'Generative AI model creation', 'GH-300', 'GH-600', 'GitHub Copilot', 'Git & GitHub', 'JIRA', 'Linux', 'VS Code'] },
   ],
   projects: [
     {
-      title: 'Agentic Knowledge Assistant',
-      category: 'AI/ML / Agent orchestration',
-      description: 'Illustrative case study: coordinate specialized agents, scoped tools, and backend services to handle multi-step knowledge workflows.',
-      image: '/images/fieldnotes-dashboard.jpg',
-      imageAlt: 'Laptop displaying an analytics dashboard with charts and metrics',
+      title: 'Full Stack Web Development',
+      category: 'Next.js / TypeScript',
+      description: 'A full-stack Todo application built with Next.js and TypeScript.',
+      href: 'https://github.com/seen2/next-ts-todo',
       tone: 'lime',
     },
     {
-      title: 'Azure Model Gateway',
-      category: 'AI/ML / Azure infrastructure',
-      description: 'Illustrative case study: serve versioned models behind secure APIs with evaluation gates, deployment automation, and observability.',
-      image: '/images/orbit-branding.jpg',
-      imageAlt: 'Hands arranging printed visual design references on a desk',
+      title: 'Mobile App Development',
+      category: 'React Native / TypeScript',
+      description: 'A mobile Todo application built with React Native and TypeScript.',
+      href: 'https://github.com/seen2/rn-ts-todo',
+      image: '/images/react-icon.svg',
+      imageAlt: 'React logo',
       tone: 'blue',
     },
     {
-      title: 'Engineering Computation Studio',
-      category: 'Engineering mathematics / Full stack',
-      description: 'Illustrative case study: explore numerical simulations and optimization runs through an interactive, data-rich web application.',
-      image: '/images/studio-web.jpg',
-      imageAlt: 'Bright workspace with a laptop displaying code',
+      title: 'Data Structure',
+      category: 'Python / Data structures & algorithms',
+      description: 'Python implementations and examples of common data structures.',
+      href: 'https://github.com/seen2/Python/tree/master/DataStructure',
+      image: '/images/data-structure-tree.png',
+      imageAlt: 'Tree diagram illustrating a computer science data structure',
       tone: 'coral',
     },
   ],
   contact: {
     eyebrow: 'Open to engineering opportunities',
     heading: 'Let’s build intelligent systems that work in production.',
-    description: 'Interested in software engineering roles and collaborations across AI/ML, agent workflows, full-stack systems, and Azure infrastructure.',
+    description: 'Interested in software engineering roles and collaborations across full-stack development, AI/ML, agent systems, Azure infrastructure, and generative AI.',
   },
   socialLinks: [
-    { name: 'GitHub', href: 'https://github.com/' },
-    { name: 'LinkedIn', href: 'https://www.linkedin.com/' },
-    { name: 'Dribbble', href: 'https://dribbble.com/' },
+    { name: 'GitHub', href: 'https://github.com/seen2' },
+    { name: 'LinkedIn', href: 'https://www.linkedin.com/in/lokpati-tiwari' },
   ],
 }

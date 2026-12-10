@@ -1,7 +1,8 @@
 :root {
   font-family: 'Avenir Next', Avenir, 'Segoe UI', sans-serif;
-  color: #19231f;
-  background: #f2f3ed;
+  color: var(--ink);
+  background: var(--page);
+  color-scheme: light;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -16,17 +17,17 @@ html {
   min-width: 0;
   min-height: 100%;
   scroll-behavior: smooth;
-  background: #f2f3ed;
+  background: var(--page);
 }
 
 body {
   min-width: 0;
   min-height: 100vh;
   margin: 0;
-  background-color: #f2f3ed;
+  background-color: var(--page);
   background-image:
-    linear-gradient(rgba(25, 35, 31, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(25, 35, 31, 0.025) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
@@ -45,8 +46,14 @@ a[href] {
 }
 
 ::selection {
-  color: #19231f;
-  background: #d7ed75;
+  color: var(--ink);
+  background: var(--lime);
+}
+
+:root[data-theme='dark'] { color-scheme: dark; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) { color-scheme: dark; }
 }
 
 @media (prefers-reduced-motion: reduce) {
