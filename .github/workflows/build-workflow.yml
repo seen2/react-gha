@@ -1,0 +1,55 @@
+name: Build Workflow
+
+on: 
+  push:
+  pull_request: 
+    branches: 
+      main
+
+jobs:  
+  test_app:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+
+      - name: Setup NodeJS
+        uses: actions/setup-node@v6
+        
+      - name: Install Dependency
+        run: npm ci
+
+      - name: Test Repository
+        run: npx vitest run ./
+  linting: 
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+        
+      - name: Setup NodeJS
+        uses: actions/setup-node@v6
+      
+      - name: Install Dependency
+        run: npm ci
+
+      - name: Test Repository
+        run: npm run lint
+  
+  build_app:
+    needs: [test_app, linting]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+
+      - name: Setup NodeJS
+        uses: actions/setup-node@v6
+      
+      - name: Install Dependency
+        run: npm ci
+
+      - name: Build Application
+        run: npm run build
+  
+
