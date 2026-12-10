@@ -43,11 +43,6 @@ jobs:
     needs: [test-app, linting]
     runs-on: ubuntu-latest
 
-    env:
-      VERCEL_ORG_ID: ${{secrets.VERCEL_TOKEN}}
-      VERCEL_PROJECT_ID: ${{secrets.VERCEL_TOKEN}}
-
-
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v6
