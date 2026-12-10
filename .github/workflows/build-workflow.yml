@@ -50,5 +50,24 @@ jobs:
 
       - name: Build Application
         run: npm run build
+
+      - name: Create Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: React App Build
+          path: dist/ 
+          retention-days: 7
+  
+  deploy-app:
+    needs: [build_app]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel
+      - name: Deploy on Vercel
+        run: vercel --prod --yes --token="${{secrets.VERCEL_TOKEN}}"
   
 
