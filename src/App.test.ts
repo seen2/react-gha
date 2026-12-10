@@ -7,13 +7,23 @@ import { portfolio } from './data/portfolio'
 afterEach(cleanup)
 
 describe('App', () => {
-  it('renders the portfolio landmarks and sample profile', () => {
+  it('renders the portfolio landmarks and configured profile', () => {
     render(createElement(App))
 
     expect(screen.getByRole('banner')).not.toBeNull()
     expect(screen.getByRole('main')).not.toBeNull()
     expect(screen.getByRole('heading', { name: portfolio.name, level: 1 })).not.toBeNull()
-    expect(screen.getByText('Demo portfolio / sample content')).not.toBeNull()
+    expect(screen.getByRole('heading', { name: portfolio.hero.headline })).not.toBeNull()
+  })
+
+  it('shows the requested engineering specialties', () => {
+    render(createElement(App))
+
+    expect(screen.getByRole('heading', { name: 'Engineering mathematics', level: 3 })).not.toBeNull()
+    expect(screen.getByRole('heading', { name: 'AI / ML', level: 3 })).not.toBeNull()
+    expect(screen.getByText('AI agent orchestration')).not.toBeNull()
+    expect(screen.getByText('Azure cloud infrastructure')).not.toBeNull()
+    expect(screen.getByText('Sintu Tiwari / Software Engineer')).not.toBeNull()
   })
 
   it('connects each primary navigation link to a page section', () => {
