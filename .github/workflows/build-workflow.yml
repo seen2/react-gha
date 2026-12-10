@@ -15,6 +15,9 @@ jobs:
 
       - name: Setup NodeJS
         uses: actions/setup-node@v6
+        
+      - name: Install Dependency
+        run: npm ci
 
       - name: Test Repository
         run: npx vitest run ./
