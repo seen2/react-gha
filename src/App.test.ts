@@ -26,9 +26,9 @@ describe('App', () => {
     render(createElement(App))
 
     expect(portfolio.experience.map(({ employer, period }) => [employer, period])).toEqual([
-      ['MetLife', '2025–Present'],
-      ['Infosys Limited', '2023–2025'],
-      ['Tata Consultancy Services', '2021–2023'],
+      ['MetLife', '2025 – Present'],
+      ['Infosys Limited', '2023 – 2025'],
+      ['Tata Consultancy Services', '2021 – 2023'],
     ])
     for (const experience of portfolio.experience) {
       expect(screen.getByText(experience.employer)).not.toBeNull()
@@ -42,8 +42,8 @@ describe('App', () => {
     }
     expect(portfolio.education[0].degree).toContain('6.86x: Machine Learning with Python')
     expect(portfolio.education[0].period).toBe('Sep 2023 – Dec 2023')
-    expect(portfolio.education[1].institution).toContain('West Bengal University of Technology')
-    expect(portfolio.education[1].period).toBe('2016–2020')
+    expect(portfolio.education[1].institution).toContain('Maulana Abul Kalam Azad University of Technology')
+    expect(portfolio.education[1].period).toBe('2016 – 2020')
   })
 
   it('renders the supplied technical skill groups', () => {
@@ -64,9 +64,11 @@ describe('App', () => {
     expect(links).toHaveLength(portfolio.navigation.length)
     for (const link of links) {
       const href = link.getAttribute('href')
-      expect(href).toMatch(/^#/)
-      if (href) {
+      if (!href) throw new Error('Navigation link must have an href')
+      if (href.startsWith('#')) {
         expect(document.getElementById(href.slice(1))).not.toBeNull()
+      } else {
+        expect(href).toMatch(/^https?:\/\//)
       }
     }
   })
