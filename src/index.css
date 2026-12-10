@@ -1,7 +1,7 @@
 :root {
-  font-family: Arial, Helvetica, sans-serif;
-  color: #f7f5ff;
-  background: #12072f;
+  font-family: 'Avenir Next', Avenir, 'Segoe UI', sans-serif;
+  color: #19231f;
+  background: #f2f3ed;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -13,18 +13,21 @@
 }
 
 html {
-  min-width: 320px;
+  min-width: 0;
   min-height: 100%;
-  background: #12072f;
+  scroll-behavior: smooth;
+  background: #f2f3ed;
 }
 
 body {
-  min-width: 320px;
+  min-width: 0;
   min-height: 100vh;
   margin: 0;
-  background:
-    radial-gradient(circle at 50% 20%, rgba(92, 46, 183, 0.2), transparent 36%),
-    #12072f;
+  background-color: #f2f3ed;
+  background-image:
+    linear-gradient(rgba(25, 35, 31, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(25, 35, 31, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
 button,
@@ -39,4 +42,20 @@ a[href] {
 
 #root {
   min-height: 100vh;
+}
+
+::selection {
+  color: #19231f;
+  background: #d7ed75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
