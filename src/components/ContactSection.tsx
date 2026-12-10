@@ -1,6 +1,9 @@
 import type { SocialLink } from '../data/portfolio'
 
 interface ContactSectionProps {
+  name: string
+  role: string
+  monogram: string
   content: {
     eyebrow: string
     heading: string
@@ -10,7 +13,7 @@ interface ContactSectionProps {
   socialLinks: SocialLink[]
 }
 
-function ContactSection({ content, email, socialLinks }: ContactSectionProps) {
+function ContactSection({ name, role, monogram, content, email, socialLinks }: ContactSectionProps) {
   return (
     <>
       <section className="contact-section page-section" id="contact" aria-labelledby="contact-heading">
@@ -23,11 +26,11 @@ function ContactSection({ content, email, socialLinks }: ContactSectionProps) {
           </a>
           <p className="contact-note">{content.description}</p>
         </div>
-        <div className="contact-side-mark" aria-hidden="true">AM</div>
+        <div className="contact-side-mark" aria-hidden="true">{monogram}</div>
       </section>
 
       <footer className="site-footer">
-        <p>Sample content for an editable portfolio template.</p>
+        <p>{name} / {role}</p>
         <nav aria-label="Social links" className="social-links">
           {socialLinks.map((social) => (
             <a

@@ -3,12 +3,13 @@ import type { NavigationItem } from '../data/portfolio'
 
 interface SiteHeaderProps {
   name: string
+  role: string
   monogram: string
   navigation: NavigationItem[]
   email: string
 }
 
-function SiteHeader({ name, monogram, navigation, email }: SiteHeaderProps) {
+function SiteHeader({ name, role, monogram, navigation, email }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
@@ -16,7 +17,7 @@ function SiteHeader({ name, monogram, navigation, email }: SiteHeaderProps) {
       <a className="site-brand" href="#home" aria-label={`${name}, home`}>
         <span className="site-brand-mark" aria-hidden="true">{monogram}</span>
         <span className="site-brand-name">{name}</span>
-        <span className="site-brand-note">Portfolio template</span>
+        <span className="site-brand-note">{role}</span>
       </a>
 
       <button
