@@ -12,6 +12,10 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v6
+
+      - name: Setup NodeJS
+        uses: actions/setup-node@v6
+
       - name: Test Repository
         run: npm run test
   linting: 
@@ -19,8 +23,12 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v6
+        
+      - name: Setup NodeJS
+        uses: actions/setup-node@v6
+
       - name: Test Repository
-        run: npm run test
+        run: npm run lint
   
   build_app:
     needs: [test_app, linting]
@@ -28,6 +36,12 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v6
+
+      - name: Setup NodeJS
+        uses: actions/setup-node@v6
+      
+      - name: Install Dependency
+        run: npm ci
 
       - name: Build Application
         run: npm run build
