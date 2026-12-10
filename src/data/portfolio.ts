@@ -74,6 +74,8 @@ export const portfolio: PortfolioData = {
     { label: 'About', href: '#about' },
     { label: 'Skills', href: '#skills' },
     { label: 'Projects', href: '#projects' },
+    { label: 'GitHub', href: 'https://github.com/seen2' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/lokpati-tiwari' },
     { label: 'Contact', href: '#contact' },
   ],
   hero: {
