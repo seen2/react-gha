@@ -1,0 +1,35 @@
+name: Build Workflow
+
+on: 
+  push:
+  pull_request: 
+    branches: 
+      main
+
+jobs:  
+  test_app:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+      - name: Test Repository
+        run: npm run test
+  linting: 
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+      - name: Test Repository
+        run: npm run test
+  
+  build_app:
+    needs: [test_app, linting]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+
+      - name: Build Application
+        run: npm run build
+  
+
