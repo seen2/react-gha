@@ -79,7 +79,7 @@ export const portfolio: PortfolioData = {
     { label: 'Contact', href: '#contact' },
   ],
   hero: {
-    eyebrow: 'Full-Stack Engineering · AI/ML & Agent Systems · Azure',
+    eyebrow: 'Full-Stack Software Engineering · AI/ML & Agent Systems · Azure',
     headline: 'Engineering intelligent systems, from model to production.',
     introduction:
       'I build scalable full-stack applications and AI-driven systems across Java, Spring Boot, React, TypeScript, LangGraph, vector databases, and Azure.',
