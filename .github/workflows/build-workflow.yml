@@ -17,7 +17,7 @@ jobs:
         uses: actions/setup-node@v6
 
       - name: Test Repository
-        run: npm run test
+        run: npx vitest run ./
   linting: 
     runs-on: ubuntu-latest
     steps:
@@ -26,6 +26,9 @@ jobs:
         
       - name: Setup NodeJS
         uses: actions/setup-node@v6
+      
+      - name: Install Dependency
+        run: npm ci
 
       - name: Test Repository
         run: npm run lint
